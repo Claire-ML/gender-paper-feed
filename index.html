@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>젠더 논문 피드</title>
+<meta name="claude:search" content="젠더, 페미니즘, 문화연구 학술지 논문을 인스타그램 카드뉴스처럼 넘겨 보는 모바일 피드. 국내와 해외 탭을 스크롤하며 제목, 저자, 소속, 학술지를 보고 초록을 펼치고 APA 인용을 복사하고 논문을 클립한다. 색면 포스터 같은 카드가 이어지는 논문 큐레이션 앱, paper feed, reading list.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#666,#a8a8a6);--line:light-dark(#e6e6e4,#2b2b2d);--hit:light-dark(#d81e5b,#ff6b95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+svg{display:block}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
+header>div,main,nav>div{max-width:500px;margin:auto}
+h1{font-size:20px;line-height:1.2;margin:0;padding:12px 0 2px;letter-spacing:-.02em}
+#sorts{display:flex;gap:18px}
+#sorts button{min-height:44px;color:var(--soft);font-size:15px}
+#sorts button[aria-pressed=true]{color:var(--ink);font-weight:700}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+article{padding-bottom:22px;margin-bottom:14px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 780px}
+.top{display:flex;gap:10px;align-items:center;padding:10px 16px}
+.top i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}
+.top b,.top span{display:block;line-height:1.35}
+.top b{font-size:15px}.top span{font-size:13px;color:var(--soft)}
+.slides{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:4/5;position:relative;overflow:hidden;container-type:inline-size;background:var(--c);color:var(--t)}
+.slide h2{position:relative;margin:0;padding:7cqw 7cqw 0;font-weight:700;letter-spacing:-.03em;line-height:1.24;font-size:var(--fs);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.slide svg.art{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.slide .tag{position:absolute;left:7cqw;bottom:6cqw;background:var(--t);color:var(--c);font-size:14px;font-weight:700;line-height:1;padding:8px 10px}
+.slide p{margin:0;padding:9cqw 8cqw;font-size:clamp(16px,4.9cqw,24px);line-height:1.62;font-weight:500}
+.slide.text::after{content:"";position:absolute;right:-12cqw;bottom:-12cqw;width:34cqw;height:34cqw;border-radius:50%;background:var(--s)}
+.arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;display:none;place-items:center;background:#fff;color:#111;border-radius:50%}
+.arrow.p{left:8px}.arrow.n{right:8px}
+@media(hover:hover){.slides:hover .arrow,.arrow:focus-visible{display:grid}}
+.dots{display:flex;justify-content:center;gap:5px;height:18px;align-items:end}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--hit)}
+.acts{display:flex;gap:6px;padding:4px 10px 4px}
+.acts>*{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.acts .clip{margin-left:auto}
+.clip[aria-pressed=true]{color:var(--hit)}
+.info{padding:0 16px}
+.info h3{font-size:16px;line-height:1.45;margin:0 0 4px}
+.info p{margin:0 0 4px}
+.sub{color:var(--soft);font-size:14px;line-height:1.5}
+.au{font-size:15px;line-height:1.5}
+.au span{color:var(--soft)}
+.more{min-height:44px;color:var(--soft);font-weight:500}
+.full h4{font-size:15px;margin:14px 0 4px}
+.abs{line-height:1.75}
+.cite{background:light-dark(#f3f3f1,#1d1d1f);padding:14px;font-size:15px;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:6px}
+.btn.l{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.row>*{flex:1 1 auto}
+.state{padding:28px 24px;text-align:center;color:var(--soft)}
+.state b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav>div{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;color:var(--soft)}
+nav button[aria-current=page]{color:var(--ink);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div><h1>젠더 논문 피드</h1><div id="sorts">
+<button data-s="mix">섞어 보기</button><button data-s="new">최신순</button><button data-s="top">인용 많은 순</button></div>
+<div id="cliphead" hidden><button class="more" id="copyall">클립한 논문 APA 모두 복사</button></div></div></header>
+<main><div id="feed" aria-live="off"></div><div id="end" class="state">논문을 불러오는 중</div></main>
+<nav aria-label="탭"><div>
+<button data-t="kr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>국내</button>
+<button data-t="en"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>해외</button>
+<button data-t="clip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 5 5l-8.500 8.500a1.700 1.700 0 0 1-2.500-2.500L15 7"/></svg><span id="cliptab">클립</span></button>
+</div></nav>
+<div id="toast" role="status"></div>
+<script src="papers.js"></script>
+<script>
+{
+/* ── 설정: 어떤 학술지를 볼지 ── */
+const API='https://api.openalex.org/works';
+const ISSN={
+ // 한국여성학, 미디어·젠더&문화, 페미니즘 연구, 젠더와 문화, 한국여성철학, 영미문학페미니즘, 아시아여성연구, 여성과 역사, 문화연구
+ kr:'1226-3117|1738-2483|1598-4192|2005-6354|1975-0013|1226-9689|1225-9241|1738-6691|2287-9285',
+ // Signs, Gender & Society, Feminist Theory, Hypatia, GLQ, Cultural Studies, Theory Culture & Society 등
+ en:'0097-9740|0141-7789|0891-2432|1464-7001|0887-5367|1468-0777|1040-7391|1350-5068|0966-369X|1064-2684|1363-4607|0950-2386|1367-8779|1367-5494|0263-2764|1097-184X|0277-5395|0958-9236|1529-5036|1464-9373|1072-4745|0046-3663|2328-9252|1743-923X|1461-6742|1357-034X|0968-6673'};
+const CITED={kr:1,en:50}; // 인용순에 들어오는 최소 인용 수(초과)
+const KRNAME={"Journal of Korean Women's Studies":'한국여성학',"Media Gender & Culture":'미디어, 젠더 & 문화',"Issues in Feminism":'페미니즘 연구',"Gender and Culture":'젠더와 문화',"Korean Feminist Philosophy":'한국여성철학',"Feminist Studies in English Literature":'영미문학페미니즘',"The Journal of Asian Women":'아시아여성연구',"Women and History":'여성과 역사',"Korean Association of Cultural Studies":'문화연구',"Korean Journal of Journalism & Communication Studies":'한국언론학보',"Korean Journal of Broadcasting and Telecommunication Studies":'한국방송학보',"Korean Journal of Sociology":'한국사회학',"Humanities Contents":'인문콘텐츠'};
+const PAL=[['#ff5a3c','#ffd23f','#1b1b1b'],['#ffd21f','#f0386b','#1b1b1b'],['#1f4fe0','#ff9ac1','#ffffff'],['#ffa9c6','#d7263d','#2a0a14'],['#111111','#ff4f7b','#ffffff'],['#0f8f8c','#ffe066','#ffffff'],['#bfe3ff','#1f3bb3','#0c1a4a'],['#d7263d','#ffc2d4','#ffffff'],['#d9c8ff','#ff5a3c','#22124a'],['#f1efe9','#1f4fe0','#141414']];
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const han=/[가-힣]/,hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const box=document.createElement('textarea');
+const clean=s=>{box.innerHTML=String(s??'').replace(/<\/?[a-z][^>]*>/gi,'').replace(/</g,'&lt;');return box.value.replace(/＇/g,"'").replace(/f？r/g,'für').replace(/ +:/g,':').replace(/\s+-\s*$/,'').replace(/\s+/g,' ').trim()};
+const safeUrl=u=>/^https?:\/\//.test(u||'')?u.replace(/^http:/,'https:'):'';
+
+/* ── 논문 정리 ── */
+const SUR=new Set('kim lee park choi choe jung jeong chung cho jo kang yoon yun jang chang lim im han oh seo suh shin sin kwon hwang ahn an song ryu yoo yu hong ko koh go moon mun yang son sohn bae paik baek paek heo hur nam noh roh ha kwak joo ju choo chu woo cha min chae'.split(' '));
+const cap=s=>s.length>1&&!han.test(s)&&/\p{Lu}{2}/u.test(s)&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s\-'’.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s;
+function person(raw,kr){
+ raw=clean(raw).replace(/,?\s*(ph\.?d\.?|md)$/i,'');
+ if(han.test(raw))return{show:raw,apa:raw.replace(/\s/g,''),h:1};
+ let suf='';raw=raw.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/,(m,x)=>{suf=', '+x;return''});
+ let fam,giv;
+ if(raw.includes(',')){[fam,giv]=raw.split(/,\s*/)}
+ else{const w=raw.split(/\s+/);
+  if(kr&&w.length===2&&SUR.has(w[0].toLowerCase())&&!SUR.has(w[1].toLowerCase())){fam=w[0];giv=w[1]}
+  else{let i=w.length-1;while(i>1&&/^(van|von|de|der|den|la|da|di|del|dos|bin|al|ten|le)$/i.test(w[i-1]))i--;fam=w.slice(i).join(' ');giv=w.slice(0,i).join(' ')}}
+ fam=cap(fam||'');giv=(giv||'').split(/\s+/).map(x=>x.length>2?cap(x):x).join(' ');
+ const ini=giv.split(/\s+/).filter(Boolean).map(p=>/^\p{Lu}{2}$/u.test(p)?[...p].map(c=>c+'.').join(' '):p.split(/[-‐‑]/).filter(Boolean).map(x=>x[0].toUpperCase()+'.').join('-')).join(' ');
+ return{show:(giv+' '+fam).trim()+suf,apa:fam+(ini?', '+ini:'')+suf};
+}
+function norm(w,tab){
+ const src=w.primary_location?.source;if(!w.doi||!src||!w.title)return null;
+ const kr=tab==='kr',en=clean(w.title),alt=(w.alternate_titles||[]).map(clean).find(t=>han.test(t))||'';
+ // 태그가 지워져 깨진 국문 제목은 쓰지 않는다
+ const good=alt&&!/[:,]\s*,|^(과|와|를|을|의|은|는)\s/.test(alt)?alt:'';
+ const title=kr&&good?good:cap(en);
+ if(/^(editorial|book review|introduction\b.{0,12}$|erratum|corrigendum|correction|index|편집|서평|책머리|머리말|권두)/i.test(en)||/^(서평|편집|책머리|권두)/.test(title))return null;
+ const all=w.authorships||[];
+ const A=all.map(a=>({...person(a.raw_author_name,kr),aff:clean((a.raw_affiliation_strings||[])[0]).replace(/,$/,'')}));
+ if(!A.length||!A.some(a=>a.aff))return null;
+ let ab=w.abstract||'';
+ if(!ab&&w.abstract_inverted_index)ab=unfold(w.abstract_inverted_index);
+ const j=clean(src.display_name),b=w.biblio||{};
+ return{id:w.id.split('/').pop(),tab,title,en:title===en||title===cap(en)?'':cap(en),A,n:all.length,j,jk:kr?KRNAME[j]||'':'',date:w.publication_date,y:+w.publication_date.slice(0,4),c:w.cited_by_count||0,
+  doi:w.doi,v:b.volume||'',i:b.issue||'',p:b.first_page||'',q:b.last_page||'',lic:w.primary_location.license||'',pdf:safeUrl(w.open_access?.oa_url),ab:fixAb(ab)};
+}
+const unfold=x=>{const o=[];for(const w in x)for(const i of x[w])o[i]=w;return o.join(' ')};
+const fixAb=s=>clean(s).replace(/^[\[【(<\s]*(abstract|국문\s?초록|국문\s?요약|초록|요약문|요약)\s*[\]】)>:.]+\s*|^abstract\s+(?=\p{Lu})/iu,'');
+function apa(p){
+ const N=p.A.map(a=>a.apa),h=p.A.every(a=>a.h);
+ const who=h?N.join(', '):N.length===1?N[0]:N.length>20?N.slice(0,19).join(', ')+', . . . '+N[N.length-1]:N.slice(0,-1).join(', ')+', & '+N[N.length-1];
+ const t=(p.en||p.title).replace(/\.$/,''),title=h?p.title:t,j=h&&p.jk?p.jk:p.j;
+ const pg=p.p?(/^\d+$/.test(p.p)&&p.q&&p.q!==p.p?p.p+'–'+p.q:p.p):'';
+ const iss=p.i?`(${p.i})`:'',online=!p.v&&!p.i;
+ const L=`${who}${/[.]$/.test(who)?'':h?'':'.'} (${p.y}). ${title}${/[?!]$/.test(title)?'':'.'} `;
+ const R=online?`. Advance online publication. ${p.doi}`:`${p.v?'':iss?', '+iss:''}`;
+ if(online)return{t:L+j+R,h:esc(L)+`<i>${esc(j)}</i>`+esc(R)};
+ const tail=(pg?', '+pg:'')+'. '+p.doi;
+ return p.v?{t:`${L}${j}, ${p.v}${iss}${tail}`,h:`${esc(L)}<i>${esc(j)}, ${esc(p.v)}</i>${esc(iss+tail)}`}:{t:L+j+R+tail,h:`${esc(L)}<i>${esc(j)}</i>${esc(R+tail)}`};
+}
+
+/* ── 표지 그림: 제목에서 소재를 고른다 ── */
+const CX='fill="var(--s)"',CT='fill="var(--t)"',LN='fill="none" stroke="var(--t)" stroke-width="16"';
+const ART={
+ screen:`<rect x="150" y="60" width="330" height="230" rx="18" ${CT}/><rect x="170" y="80" width="290" height="190" ${CX}/><path d="M280 125v100l85-50z" ${CT}/><path d="M250 290h130l25 60H225z" ${CT}/>`,
+ stage:`<path d="M60 0 230 350H-60zM330 0l150 350H170z" ${CX} opacity=".75"/><g ${CT}><circle cx="70" cy="215" r="34"/><rect x="60" y="240" width="20" height="120"/><circle cx="200" cy="180" r="34"/><rect x="190" y="205" width="20" height="150"/><circle cx="330" cy="225" r="34"/><rect x="320" y="250" width="20" height="110"/></g>`,
+ home:`<path d="M90 350V190L250 60l160 130v160z" ${CX}/><path d="M60 205 250 50l190 155" ${LN}/><rect x="215" y="230" width="75" height="120" ${CT}/>`,
+ eye:`<path d="M10 220Q200 20 390 220Q200 420 10 220z" ${CT}/><circle cx="200" cy="220" r="92" ${CX}/><circle cx="200" cy="220" r="42" ${CT}/>`,
+ rings:`<circle cx="130" cy="220" r="125" ${CX}/><circle cx="300" cy="220" r="125" fill="none" stroke="var(--t)" stroke-width="22"/><circle cx="215" cy="330" r="110" ${CT} opacity=".88"/>`,
+ march:`<path d="M60 350V150M200 350V110M340 350V170" ${LN}/><rect x="0" y="60" width="150" height="105" ${CX}/><rect x="125" y="20" width="150" height="105" ${CT}/><rect x="270" y="85" width="150" height="105" ${CX}/>`,
+ hand:`<path d="M95 350V190q0-26 24-26t24 26V95q0-26 24-26t24 26V65q0-26 24-26t24 26v35q0-26 24-26t24 26v125l22-42q14-24 34-12t10 38l-54 141z" ${CX}/><path d="M143 190v60M191 95v135M239 100v130" ${LN} stroke-width="9"/>`,
+ venus:`<circle cx="250" cy="130" r="92" fill="none" stroke="var(--s)" stroke-width="46"/><path d="M250 235v130M185 302h130" fill="none" stroke="var(--s)" stroke-width="46"/>`,
+ book:`<path d="M200 120q-90-60-200-30v240q110-30 200 30z" ${CX}/><path d="M200 120q90-60 200-30v240q-110-30-200 30z" ${CT}/>`};
+const RULE=[[/fandom|fans?\b|idol|k-?pop|music|dance|팬덤|아이돌|케이팝|음악|춤|댄스/i,'stage'],[/queer|lgbt|lesbian|gay\b|trans(gender|sexual)|intersection|퀴어|성소수자|동성애|레즈비언|교차성|트랜스/i,'rings'],[/media|film|cinema|screen|digital|online|social media|tv|television|platform|influencer|미디어|영화|드라마|디지털|온라인|영상|플랫폼|유튜브|예능|방송/i,'screen'],[/care|domestic|mother|family|parent|home|household|돌봄|가족|모성|어머니|육아|결혼|가사|비혼/i,'home'],[/politic|movement|activis|protest|#metoo|resist|정치|운동|투쟁|저항|시위|연대/i,'march'],[/gaze|visual|representation|beauty|재현|시선|이미지|외모/i,'eye'],[/labou?r|work|organi[sz]ation|노동|일터|직장/i,'hand'],[/feminis|wom[ae]n|gender|페미니|여성|젠더/i,'venus']];
+const cover=p=>{const s=p.title+' '+p.en,r=RULE.find(r=>r[0].test(s));return ART[r?r[1]:'book']};
+
+/* ── 데이터 ── */
+let live=null; // null=확인 전
+const SEL='id,doi,title,alternate_titles,publication_date,cited_by_count,primary_location,authorships,biblio,open_access,abstract_inverted_index';
+async function ask(tab,kind,page){
+ const f=['type:article','is_retracted:false','has_abstract:true','institutions_distinct_count:>0','primary_location.source.issn:'+ISSN[tab]];
+ const y=new Date().getFullYear()-2;
+ f.push(kind==='new'?'from_publication_date:'+y+'-01-01':'cited_by_count:>'+CITED[tab]);
+ const u=API+'?'+new URLSearchParams({filter:f.join(','),sort:kind==='new'?'publication_date:desc':'cited_by_count:desc',per_page:50,page,select:SEL});
+ const r=await fetch(u,{signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw Error(r.status);
+ const d=await r.json();live=true;
+ return{list:d.results.map(w=>norm(w,tab)).filter(Boolean),end:d.results.length<50||page>=200};
+}
+const snap=window.SNAP||{kr:[],en:[]},base={};
+const baseOf=t=>base[t]??=snap[t].map(w=>norm(w,t)).filter(Boolean);
+const book=new Map(),feeds={};
+function feed(tab,kind){return feeds[tab+kind]??={tab,kind,pool:[],shown:[],ids:new Set(),page:{new:1,top:1},end:{},start:false}}
+function add(f,list){for(const p of list)if(!f.ids.has(p.id)){f.ids.add(p.id);f.pool.push(p)}}
+async function pull(f){
+ const ks=(f.kind==='mix'?['new','top']:[f.kind]).filter(k=>!f.end[k]);if(!ks.length||live===false)return false;
+ try{
+  const rs=await Promise.all(ks.map(k=>ask(f.tab,k,f.page[k]).then(r=>{f.page[k]++;f.end[k]=r.end;return r.list})));
+  add(f,f.kind==='mix'?shuffle(rs.flat()):rs[0]);return true;
+ }catch(e){if(live===null)live=false;f.err=true;return false}
+}
+function mixBase(t){ // 최신 논문과 많이 인용된 논문을 번갈아 섞는다
+ const cut=new Date().getFullYear()-1,a=shuffle(baseOf(t).slice()),n=a.filter(p=>p.y>=cut),o=a.filter(p=>p.y<cut),r=[];
+ while(n.length||o.length){if(o.length)r.push(o.pop());if(n.length)r.push(n.pop())}return r}
+async function fresh(f){ // 저장본보다 새로운 논문을 받아 예전 논문과 번갈아 맨 앞에 둔다
+ if(live===false)return[];
+ const got=await Promise.race([ask(f.tab,'new',1).catch(()=>{if(live===null)live=false;return null}),new Promise(r=>setTimeout(r,4000,null))]);
+ if(!got)return[];
+ f.page.new=2;f.end.new=got.end;
+ const have=new Set(baseOf(f.tab).map(p=>p.id)),old=mixBase(f.tab);
+ return shuffle(got.list.filter(p=>!have.has(p.id))).flatMap(p=>[p,old.pop()].filter(Boolean))}
+async function next(f,n=8){
+ if(!f.start){f.start=true;if(f.kind==='mix'){const a=await fresh(f);add(f,a);add(f,mixBase(f.tab))}}
+ for(let k=0;f.pool.length<n&&k<4;k++)if(!await pull(f))break;
+ if(f.pool.length<n&&(live===false||f.err)&&f.kind!=='mix'&&!f.used){f.used=true;add(f,baseOf(f.tab).slice().sort((a,b)=>f.kind==='new'?b.date.localeCompare(a.date):b.c-a.c))}
+ const r=f.pool.splice(0,n);f.shown.push(...r);return r;
+}
+async function abstractOf(p){
+ if(p.ab)return p.ab;if(live===false)return'';
+ try{const r=await fetch(API+'/'+p.id+'?select=id,abstract_inverted_index',{signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;live=true;
+  return p.ab=fixAb(unfold((await r.json()).abstract_inverted_index||{}))}catch(e){if(live===null)live=false;return''}
+}
+
+/* ── 클립 저장 ── */
+let clips={},db=null,ops=[];
+try{clips=JSON.parse(localStorage.getItem('clips')||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('clips',JSON.stringify(clips));return true}catch(e){return false}};
+const pack=p=>{const{ab,...r}=p;return{...r,t:Date.now()}};
+async function flush(){if(!db)return;while(ops.length){const[id,rec]=ops[0];try{const d=db.doc(db.path+'/'+id);rec?await d.set(rec):await d.delete()}catch(e){toast('클립을 저장하지 못했어요. 연결을 확인해 주세요.');break}ops.shift()}}
+function toggle(p){const on=!clips[p.id];if(on)clips[p.id]=pack(p);else delete clips[p.id];
+ const ok=saveLocal();ops.push([p.id,on?clips[p.id]:null]);if(db)flushOne();toast(!ok&&!db?'이 브라우저에서는 클립이 저장되지 않아요':on?'클립했어요':'클립을 뺐어요');paintClips()}
+let fl=Promise.resolve();const flushOne=()=>fl=fl.then(flush);
+(async()=>{try{if(!window.claude?.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;
+ const path='data/users/'+id;db={path,doc:x=>d.doc(x)};flushOne();
+ d.collection(path).onSnapshot(s=>{if(s.metadata?.fromCache)return;const m={};s.docs.forEach(x=>{const v=x.data();if(v?.doi)m[x.id]=v});for(const[i,r]of ops)r?m[i]=r:delete m[i];clips=m;saveLocal();paintClips();if(tab==='clip'&&!$('#feed').contains(document.activeElement))show()},()=>{});
+}catch(e){}})();
+
+/* ── 화면 ── */
+const ic={clip:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.400 3.400 0 0 1 5 5l-8.500 8.500a1.700 1.700 0 0 1-2.500-2.500L15 7"/></svg>',
+ copy:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8h12v13H8zM16 8V3H4v13h4"/></svg>',
+ open:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4h7v7M20 4l-9 9M9 5H4v15h15v-5"/></svg>'};
+function chunks(s){ // 초록을 카드 2~4장으로 나눈다
+ const out=[];let cur='';const max=han.test(s)?190:300;
+ for(const x of s.split(/(?<=[.?!다]\.|[.?!])\s+/)){if(cur&&(cur+' '+x).length>max){out.push(cur);cur=''}cur+=(cur?' ':'')+x;if(out.length===3)break}
+ if(cur&&out.length<3)out.push(cur);
+ return out.map(c=>c.length>max*1.35?c.slice(0,max*1.25).replace(/\s\S*$/,'')+' …':c)}
+const slideHtml=p=>p.ab?chunks(p.ab).map(c=>`<div class="slide text"><p>${esc(c)}</p></div>`).join(''):'';
+const dots=n=>n>1?'<i class="on"></i>'+'<i></i>'.repeat(n-1):'';
+function card(p){
+ book.set(p.id,p);const c=PAL[hash(p.id)%PAL.length],len=[...p.title].length*(han.test(p.title)?1:.58),fs=len<22?11:len<36?9.4:len<56?7.8:len<85?6.6:5.6;
+ const recent=Date.now()-new Date(p.date+'T00:00')<63e9,j=p.jk||p.j,s=slideHtml(p),n=1+(p.ab?chunks(p.ab).length:0);
+ const au=p.A.slice(0,3).map(a=>`<b>${esc(a.show)}</b> <span>${esc(a.aff||'소속 정보 없음')}</span>`).join('<br>')+(p.A.length>3?`<br><span>외 ${p.n-3}명</span>`:'');
+ return`<article data-id="${esc(p.id)}" style="--c:${c[0]};--s:${c[1]};--t:${c[2]}">
+<div class="top"><i style="background:${c[0]};color:${c[2]}">${esc([...j.replace(/^The /,'')][0])}</i><div><b>${esc(j)}</b><span>${p.y}년${p.c?` · 인용 ${p.c.toLocaleString()}회`:''}</span></div></div>
+<div class="slides"><div class="track" tabindex="0" role="group" aria-label="카드 넘기기"><div class="slide"><svg class="art" viewBox="0 0 400 350" aria-hidden="true">${cover(p)}</svg><h2 style="--fs:${fs}cqw">${esc(p.title)}</h2><span class="tag">${recent?'최신 논문':p.c?`인용 ${p.c.toLocaleString()}회`:p.y+'년'}</span></div>${s}</div>
+<button class="arrow p" aria-label="이전 카드">‹</button><button class="arrow n" aria-label="다음 카드">›</button></div>
+<div class="dots">${dots(n)}</div>
+<div class="acts"><a href="${esc(safeUrl(p.doi))}" target="_blank" rel="noopener">${ic.open}논문 읽기</a><button class="copy">${ic.copy}APA 복사</button><button class="clip" aria-pressed="${!!clips[p.id]}">${ic.clip}<span>클립</span></button></div>
+<div class="info"><h3>${esc(p.title)}</h3>${p.en?`<p class="sub">${esc(p.en)}</p>`:''}<p class="au">${au}</p><button class="more" aria-expanded="false">더보기</button><div class="full" hidden></div></div></article>`}
+async function expand(el,p){
+ const b=el.querySelector('.more'),f=el.querySelector('.full'),open=f.hidden;f.hidden=!open;b.textContent=open?'접기':'더보기';b.setAttribute('aria-expanded',open);
+ if(!open||f.dataset.ok)return;f.innerHTML='<p class="sub">초록을 불러오는 중</p>';
+ const had=!!p.ab,ab=await abstractOf(p),C=apa(p);
+ const rest=p.A.length>3?`<h4>저자와 소속 전체</h4><p class="au">${p.A.map(a=>`<b>${esc(a.show)}</b> <span>${esc(a.aff||'소속 정보 없음')}</span>`).join('<br>')}</p>`:'';
+ f.innerHTML=`<h4>초록</h4><p class="abs">${ab?esc(ab):'이 논문의 초록은 여기에 실을 수 없어서, 원문 페이지에서 바로 볼 수 있게 연결해 두었어요.'}</p>
+${rest}<h4>APA 인용</h4><div class="cite">${C.h}</div>
+<div class="row"><button class="btn copy">${ic.copy}APA 인용 복사</button>${p.pdf&&p.pdf!==p.doi?`<a class="btn l" href="${esc(p.pdf)}" target="_blank" rel="noopener">무료 전문 열기</a>`:`<a class="btn l" href="${esc(safeUrl(p.doi))}" target="_blank" rel="noopener">${ab?'원문 페이지 열기':'원문에서 초록 읽기'}</a>`}</div>
+<p class="sub">${esc(p.j)} · ${esc(p.date)}${p.lic?' · '+esc(p.lic.toUpperCase()):''}</p>`;
+ if(ab){f.dataset.ok=1;if(!had){el.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));el.querySelector('.dots').innerHTML=dots(1+chunks(ab).length)}}
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+async function copy(t,h){ // 기울임꼴까지 복사, 안 되면 글자만
+ try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob([h],{type:'text/html'})})]);return true}catch(e){}
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+function paintClips(){const n=Object.keys(clips).length;$('#cliptab').textContent=n?`클립 ${n}`:'클립';
+ document.querySelectorAll('article').forEach(a=>a.querySelector('.clip').setAttribute('aria-pressed',!!clips[a.dataset.id]))}
+
+let tab='kr',sort='mix',busy=false,run=0;const pos={};
+try{tab=localStorage.getItem('tab')||'kr';sort=localStorage.getItem('sort')||'mix'}catch(e){}
+if(!['kr','en','clip'].includes(tab))tab='kr';if(!['mix','new','top'].includes(sort))sort='mix';
+const key=()=>tab==='clip'?'clip':tab+sort;
+function show(){
+ run++;busy=false;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('#sorts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sort));
+ $('#sorts').hidden=tab==='clip';$('#cliphead').hidden=tab!=='clip'||!Object.keys(clips).length;
+ try{localStorage.setItem('tab',tab);localStorage.setItem('sort',sort)}catch(e){}
+ if(tab==='clip'){const l=Object.values(clips).sort((a,b)=>b.t-a.t);$('#feed').innerHTML=l.map(p=>card(book.get(p.id)||{...p})).join('');
+  $('#end').innerHTML=l.length?'클립한 논문을 모두 봤어요':'<b>아직 클립한 논문이 없어요</b>마음에 드는 논문에서 클립을 누르면 여기에 모여요'}
+ else{const f=feed(tab,sort);$('#feed').innerHTML=f.shown.map(card).join('');if(f.shown.length<4)more()}
+ scrollTo(0,pos[key()]||0);
+}
+const near=()=>$('#end').getBoundingClientRect().top<innerHeight+1600;
+async function more(){
+ if(busy||tab==='clip')return;busy=true;const me=run,f=feed(tab,sort);$('#end').textContent='논문을 불러오는 중';f.err=false;
+ const r=await next(f);if(me!==run)return;
+ $('#feed').insertAdjacentHTML('beforeend',r.map(card).join(''));busy=false;
+ if(!r.length)$('#end').innerHTML=f.err&&live?'<b>연결이 잠시 끊겼어요</b><button class="btn" id="retry">다시 불러오기</button>':'<b>여기까지 다 봤어요</b>다른 정렬이나 탭도 둘러보세요';
+ else if(near())more();
+}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)more()},{rootMargin:'1600px'}).observe($('#end'));
+addEventListener('scroll',()=>{pos[key()]=scrollY;if(!busy&&!/다 봤|끊겼/.test($('#end').textContent)&&near())more()},{passive:true});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t===tab)return scrollTo({top:0,behavior:'smooth'});tab=b.dataset.t;show()});
+$('#sorts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;pos[key()]=0;show()});
+$('#end').addEventListener('click',e=>{if(e.target.id==='retry')more()});
+$('#copyall').addEventListener('click',async()=>{const l=Object.values(clips).map(apa).sort((a,b)=>a.t.localeCompare(b.t));toast(await copy(l.map(x=>x.t).join('\n\n'),l.map(x=>`<p>${x.h}</p>`).join(''))?`${l.length}편의 APA 인용을 복사했어요`:'복사하지 못했어요')});
+const slideBy=(t,d)=>t.scrollTo({left:(Math.round(t.scrollLeft/t.clientWidth)+d)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('#feed').addEventListener('click',async e=>{
+ const el=e.target.closest('article'),b=e.target.closest('button');if(!el||!b)return;const p=book.get(el.dataset.id);
+ if(b.matches('.clip'))toggle(p);
+ else if(b.matches('.more'))expand(el,p);
+ else if(b.matches('.arrow'))slideBy(el.querySelector('.track'),b.matches('.n')?1:-1);
+ else if(b.matches('.copy')){const c=apa(p);if(await copy(c.t,c.h))toast('APA 인용을 복사했어요');else{if(el.querySelector('.full').hidden)expand(el,p);toast('아래 인용문을 길게 눌러 복사해 주세요')}}
+});
+$('#feed').addEventListener('keydown',e=>{if(e.target.matches('.track')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slideBy(e.target,e.key==='ArrowRight'?1:-1)}});
+$('#feed').addEventListener('scroll',e=>{const t=e.target;if(!t.matches?.('.track'))return;const k=Math.round(t.scrollLeft/t.clientWidth);[...t.closest('article').querySelectorAll('.dots i')].forEach((d,i)=>d.classList.toggle('on',i===k))},{capture:true,passive:true});
+// 화면에 다가온 카드의 초록을 미리 받아 카드 장을 채운다
+const pre=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;pre.unobserve(x.target);const p=book.get(x.target.dataset.id);if(p.ab||live===false)return;const a=await abstractOf(p);
+ if(a&&x.target.isConnected&&!x.target.querySelector('.text')){x.target.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));x.target.querySelector('.dots').innerHTML=dots(1+chunks(a).length)}}),{rootMargin:'500px'});
+new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.matches?.('article'))pre.observe(n)}))).observe($('#feed'),{childList:true});
+show();paintClips();
+}
+</script>
+</body>
+</html>
