@@ -7,6 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#666,#a8a8a6);--line:light-dark(#e6e6e4,#2b2b2d);--hit:light-dark(#d81e5b,#ff6b95)}
@@ -35,7 +38,16 @@ article{padding-bottom:22px;margin-bottom:14px;border-bottom:1px solid var(--lin
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:4/5;position:relative;overflow:hidden;container-type:inline-size;background:var(--c);color:var(--t)}
-.slide h2{position:relative;margin:0;padding:7cqw 7cqw 0;font-weight:700;letter-spacing:-.03em;line-height:1.24;font-size:var(--fs);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.slide h2{position:relative;margin:0;padding:7cqw 7cqw 0;font-weight:700;letter-spacing:-.03em;line-height:1.24;font-size:calc(var(--fs)*var(--k,1));display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.hd{position:relative;background:var(--c);padding-bottom:4cqw}
+.slide .kt{padding:2.5cqw 7cqw 0;font-size:calc(max(4.4cqw,var(--fs)*.62)*var(--k,1));line-height:1.4;font-weight:500}
+.slide.en p{padding:9cqw 8cqw 0;font-size:calc(4.8cqw*var(--k,1))}
+.kon .slide.en p{padding:8cqw 7cqw 0;font-size:calc(4.1cqw*var(--k,1));line-height:1.5;font-weight:400}
+.kon .slide.en p.ko{padding-top:4.5cqw;padding-bottom:7cqw;font-size:calc(4.6cqw*var(--k,1));line-height:1.55;font-weight:700}
+.ko:empty,.kt:empty,article:not(.kon) :is(.ko,.kt){display:none}
+.trb{margin-left:auto;flex:none;min-height:44px;padding:0 14px;font-size:15px;font-weight:700;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.kon .trb{background:var(--ink);color:var(--bg);box-shadow:none}
+.ko.wait{opacity:.6}
 .slide svg.art{position:absolute;left:0;bottom:0;width:100%;height:auto}
 .slide .tag{position:absolute;left:7cqw;bottom:6cqw;background:var(--t);color:var(--c);font-size:14px;font-weight:700;line-height:1;padding:8px 10px}
 .slide p{margin:0;padding:9cqw 8cqw;font-size:clamp(16px,4.9cqw,24px);line-height:1.62;font-weight:500}
@@ -230,20 +242,56 @@ let fl=Promise.resolve();const flushOne=()=>fl=fl.then(flush);
 const ic={clip:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.400 3.400 0 0 1 5 5l-8.500 8.500a1.700 1.700 0 0 1-2.500-2.500L15 7"/></svg>',
  copy:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8h12v13H8zM16 8V3H4v13h4"/></svg>',
  open:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4h7v7M20 4l-9 9M9 5H4v15h15v-5"/></svg>'};
+const isEn=s=>(s.match(/[가-힣]/g)||[]).length<s.length*.1;
 function chunks(s){ // 초록을 카드 2~4장으로 나눈다
- const out=[];let cur='';const max=han.test(s)?190:300;
- for(const x of s.split(/(?<=[.?!다]\.|[.?!])\s+/)){if(cur&&(cur+' '+x).length>max){out.push(cur);cur=''}cur+=(cur?' ':'')+x;if(out.length===3)break}
- if(cur&&out.length<3)out.push(cur);
- return out.map(c=>c.length>max*1.35?c.slice(0,max*1.25).replace(/\s\S*$/,'')+' …':c)}
-const slideHtml=p=>p.ab?chunks(p.ab).map(c=>`<div class="slide text"><p>${esc(c)}</p></div>`).join(''):'';
+ const out=[],en=isEn(s),max=en?220:190,top=en?4:3;let cur='';
+ for(const x of s.split(/(?<=[.?!다]\.|[.?!])\s+/)){if(cur&&(cur+' '+x).length>max){out.push(cur);cur=''}cur+=(cur?' ':'')+x;if(out.length===top)break}
+ if(cur&&out.length<top)out.push(cur);
+ return out.map(c=>c.length>max*(en?1.7:1.35)?c.slice(0,max*(en?1.6:1.25)).replace(/\s\S*$/,'')+' …':c)}
+const slideHtml=p=>{if(!p.ab)return'';const en=isEn(p.ab),ko=tr[p.id]?.c;
+ return chunks(p.ab).map((c,i)=>en?`<div class="slide text en"><div class="in"><p lang="en">${esc(c)}</p><p class="ko">${esc(ko?ko[i]:'')}</p></div></div>`:`<div class="slide text"><p>${esc(c)}</p></div>`).join('')};
+/* 영어 카드의 한글 번역: 구글 번역을 쓰고, 막히면 MyMemory로 넘어간다. 결과는 이 브라우저에 저장 */
+let tr={};try{tr=JSON.parse(localStorage.getItem('tr1')||'{}')}catch(e){}
+async function google(q){const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q='+encodeURIComponent(q),{signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw Error(r.status);return(await r.json())[0].map(x=>x[0]).join('')}
+async function mymem(q){const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|ko&q='+encodeURIComponent(q.slice(0,490)),{signal:AbortSignal.timeout?.(10000)}),d=await r.json();if(+d.responseStatus!==200||d.quotaFinished)throw Error('quota');return d.responseData.translatedText}
+async function toKo(lines){
+ try{const o=(await google(lines.join('\n'))).split('\n').map(x=>x.trim());return o.length===lines.length?o:await Promise.all(lines.map(google))}
+ catch(e){return Promise.all(lines.map(mymem))}}
+const going={};
+async function translate(p){
+ const t=!han.test(p.title),c=p.ab&&isEn(p.ab)?chunks(p.ab):[],old=tr[p.id];
+ if(old&&(!c.length||old.c))return old;if(!t&&!c.length)return null;
+ const k=p.id+c.length;
+ return going[k]??=(async()=>{try{const o=await toKo([...(t?[p.title]:[]),...c]);const v={t:t?o.shift():'',at:Date.now()};if(c.length)v.c=o;
+  tr[p.id]=v;const ids=Object.keys(tr);if(ids.length>400)ids.sort((a,b)=>tr[a].at-tr[b].at).slice(0,100).forEach(i=>delete tr[i]);
+  try{localStorage.setItem('tr1',JSON.stringify(tr))}catch(e){}return v}catch(e){return null}finally{delete going[k]}})();
+}
+function fit(el){ // 글이 카드보다 길면 글자를 조금씩 줄인다
+ el.querySelectorAll('.slide').forEach(s=>{const x=s.querySelector('.in,.hd');if(!x)return;const max=s.clientHeight*(x.matches('.hd')?.84:1);let k=1;s.style.setProperty('--k',k);while(x.offsetHeight>max&&k>.62)s.style.setProperty('--k',k-=.04)})}
+const kon=new Set(); // 번역을 켜 둔 논문
+const needKo=p=>!han.test(p.title)||!!p.ab&&isEn(p.ab);
+async function paintKo(el,p){ // 번역 버튼을 켠 카드만 번역한다
+ el.querySelector('.trb').hidden=!needKo(p);
+ if(!kon.has(p.id)){fit(el);return}
+ el.querySelectorAll('.ko:empty,.kt:empty').forEach(x=>{x.textContent='번역하는 중';x.classList.add('wait')});fit(el);
+ const v=await translate(p);if(!el.isConnected)return;
+ const kt=el.querySelector('.kt');if(kt){kt.classList.remove('wait');kt.textContent=v?.t||''}
+ el.querySelectorAll('.ko').forEach((x,i)=>{x.classList.remove('wait');x.textContent=v?.c?.[i]||''});
+ if(!v&&kon.has(p.id)){setKo(el,p,false);toast('번역을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.')}
+ fit(el)}
+function setKo(el,p,on){on?kon.add(p.id):kon.delete(p.id);el.classList.toggle('kon',on);const b=el.querySelector('.trb');b.setAttribute('aria-pressed',on);b.textContent=on?'원문만':'번역'}
+async function toggleKo(el,p){
+ const on=!kon.has(p.id);setKo(el,p,on);const t=el.querySelector('.track');
+ if(on&&!el.querySelector('.kt')&&t.scrollLeft<t.clientWidth/2)slideBy(t,1); // 표지가 한글이면 번역이 있는 다음 카드로
+ await paintKo(el,p)}
 const dots=n=>n>1?'<i class="on"></i>'+'<i></i>'.repeat(n-1):'';
 function card(p){
  book.set(p.id,p);const c=PAL[hash(p.id)%PAL.length],len=[...p.title].length*(han.test(p.title)?1:.58),fs=len<22?11:len<36?9.4:len<56?7.8:len<85?6.6:5.6;
  const recent=Date.now()-new Date(p.date+'T00:00')<63e9,j=p.jk||p.j,s=slideHtml(p),n=1+(p.ab?chunks(p.ab).length:0);
  const au=p.A.slice(0,3).map(a=>`<b>${esc(a.show)}</b> <span>${esc(a.aff||'소속 정보 없음')}</span>`).join('<br>')+(p.A.length>3?`<br><span>외 ${p.n-3}명</span>`:'');
- return`<article data-id="${esc(p.id)}" style="--c:${c[0]};--s:${c[1]};--t:${c[2]}">
-<div class="top"><i style="background:${c[0]};color:${c[2]}">${esc([...j.replace(/^The /,'')][0])}</i><div><b>${esc(j)}</b><span>${p.y}년${p.c?` · 인용 ${p.c.toLocaleString()}회`:''}</span></div></div>
-<div class="slides"><div class="track" tabindex="0" role="group" aria-label="카드 넘기기"><div class="slide"><svg class="art" viewBox="0 0 400 350" aria-hidden="true">${cover(p)}</svg><h2 style="--fs:${fs}cqw">${esc(p.title)}</h2><span class="tag">${recent?'최신 논문':p.c?`인용 ${p.c.toLocaleString()}회`:p.y+'년'}</span></div>${s}</div>
+ return`<article class="${kon.has(p.id)?'kon':''}" data-id="${esc(p.id)}" style="--c:${c[0]};--s:${c[1]};--t:${c[2]}">
+<div class="top"><i style="background:${c[0]};color:${c[2]}">${esc([...j.replace(/^The /,'')][0])}</i><div><b>${esc(j)}</b><span>${p.y}년${p.c?` · 인용 ${p.c.toLocaleString()}회`:''}</span></div><button class="trb" aria-pressed="${kon.has(p.id)}"${needKo(p)?'':' hidden'}>${kon.has(p.id)?'원문만':'번역'}</button></div>
+<div class="slides"><div class="track" tabindex="0" role="group" aria-label="카드 넘기기"><div class="slide"><svg class="art" viewBox="0 0 400 350" aria-hidden="true">${cover(p)}</svg><div class="hd" style="--fs:${fs}cqw"><h2>${esc(p.title)}</h2>${han.test(p.title)?'':`<p class="kt">${esc(tr[p.id]?.t||'')}</p>`}</div><span class="tag">${recent?'최신 논문':p.c?`인용 ${p.c.toLocaleString()}회`:p.y+'년'}</span></div>${s}</div>
 <button class="arrow p" aria-label="이전 카드">‹</button><button class="arrow n" aria-label="다음 카드">›</button></div>
 <div class="dots">${dots(n)}</div>
 <div class="acts"><a href="${esc(safeUrl(p.doi))}" target="_blank" rel="noopener">${ic.open}논문 읽기</a><button class="copy">${ic.copy}APA 복사</button><button class="clip" aria-pressed="${!!clips[p.id]}">${ic.clip}<span>클립</span></button></div>
@@ -257,7 +305,7 @@ async function expand(el,p){
 ${rest}<h4>APA 인용</h4><div class="cite">${C.h}</div>
 <div class="row"><button class="btn copy">${ic.copy}APA 인용 복사</button>${p.pdf&&p.pdf!==p.doi?`<a class="btn l" href="${esc(p.pdf)}" target="_blank" rel="noopener">무료 전문 열기</a>`:`<a class="btn l" href="${esc(safeUrl(p.doi))}" target="_blank" rel="noopener">${ab?'원문 페이지 열기':'원문에서 초록 읽기'}</a>`}</div>
 <p class="sub">${esc(p.j)} · ${esc(p.date)}${p.lic?' · '+esc(p.lic.toUpperCase()):''}</p>`;
- if(ab){f.dataset.ok=1;if(!had){el.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));el.querySelector('.dots').innerHTML=dots(1+chunks(ab).length)}}
+ if(ab){f.dataset.ok=1;if(!had){el.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));el.querySelector('.dots').innerHTML=dots(1+chunks(ab).length);paintKo(el,p)}}
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
 async function copy(t,h){ // 기울임꼴까지 복사, 안 되면 글자만
@@ -301,14 +349,16 @@ $('#feed').addEventListener('click',async e=>{
  const el=e.target.closest('article'),b=e.target.closest('button');if(!el||!b)return;const p=book.get(el.dataset.id);
  if(b.matches('.clip'))toggle(p);
  else if(b.matches('.more'))expand(el,p);
+ else if(b.matches('.trb'))toggleKo(el,p);
  else if(b.matches('.arrow'))slideBy(el.querySelector('.track'),b.matches('.n')?1:-1);
  else if(b.matches('.copy')){const c=apa(p);if(await copy(c.t,c.h))toast('APA 인용을 복사했어요');else{if(el.querySelector('.full').hidden)expand(el,p);toast('아래 인용문을 길게 눌러 복사해 주세요')}}
 });
 $('#feed').addEventListener('keydown',e=>{if(e.target.matches('.track')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slideBy(e.target,e.key==='ArrowRight'?1:-1)}});
 $('#feed').addEventListener('scroll',e=>{const t=e.target;if(!t.matches?.('.track'))return;const k=Math.round(t.scrollLeft/t.clientWidth);[...t.closest('article').querySelectorAll('.dots i')].forEach((d,i)=>d.classList.toggle('on',i===k))},{capture:true,passive:true});
 // 화면에 다가온 카드의 초록을 미리 받아 카드 장을 채운다
-const pre=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;pre.unobserve(x.target);const p=book.get(x.target.dataset.id);if(p.ab||live===false)return;const a=await abstractOf(p);
- if(a&&x.target.isConnected&&!x.target.querySelector('.text')){x.target.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));x.target.querySelector('.dots').innerHTML=dots(1+chunks(a).length)}}),{rootMargin:'500px'});
+const pre=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;const el=x.target;pre.unobserve(el);const p=book.get(el.dataset.id),a=await abstractOf(p);if(!el.isConnected)return;
+ if(a&&!el.querySelector('.text')){el.querySelector('.track').insertAdjacentHTML('beforeend',slideHtml(p));el.querySelector('.dots').innerHTML=dots(1+chunks(a).length)}
+ paintKo(el,p)}),{rootMargin:'700px'});
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.matches?.('article'))pre.observe(n)}))).observe($('#feed'),{childList:true});
 show();paintClips();
 }

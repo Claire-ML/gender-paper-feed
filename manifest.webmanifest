@@ -1,0 +1,17 @@
+{
+  "id": "/gender-paper-feed/",
+  "name": "젠더 논문 피드",
+  "short_name": "젠더 논문",
+  "description": "젠더·페미니즘·문화연구 학술지 논문 카드 피드",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
